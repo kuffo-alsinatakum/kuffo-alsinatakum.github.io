@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مشجرة إسناد: طريق واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== قالب المشجرة المنفردة (طريق واحد): لا يُعدَّل هذا الجزء أبداً، يُعدَّل كتلة JSON فقط ===== */
+:root{
+  --gold:#c9a84c;
+  --hdr:#1f3864;          /* رأس الأعمدة */
+  --panel:#edf3e7;        /* خلفية اللوحتين */
+  --verdict-bg:#eaf1dd;
+  --verdict-border:#6b9a45;
+  --ink:#1a1a1a;
+  --warn:#c00000;
+  --g-top:#1a5c1a;   --b-top:#c9a84c;
+  --g-sahabi:#1a5c1a;--b-sahabi:#0a3a0a;
+  --g-thiqa:#4a9e4a; --b-thiqa:#2d7d2d;
+  --g-adl:#b8a000;   --b-adl:#8a7800;
+  --g-jarh:#c97020;  --b-jarh:#f0a030;
+  --g-mudallis:#e07a20;--b-mudallis:#b05a10;
+  --g-majruh:#c00000;--b-majruh:#8a0000;
+  --g-majhul:#c00000;--b-majhul:#8a0000;
+  --g-book:#2f5596;  --b-book:#c9a84c;
+  --purple:#6a3aaa;
+  --e-normal:#666; --e-break:#c00000; --e-mud:#1f5fbf; --e-mursal:#e07a20;
+}
+html[data-theme="classic"]{
+  --hdr:#1a2a5e; --panel:#fffdf5; --verdict-bg:#f4f0e2; --verdict-border:#2d7d2d;
+  --g-majruh:#c94040;--b-majruh:#a02020;--g-majhul:#c94040;--b-majhul:#a02020;
+  --g-book:#1a2a5e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:'Amiri','Traditional Arabic',serif;color:var(--ink)}
+.page{width:794px;margin:0 auto;padding:18px 22px 20px}
+.title{font-size:21px;font-weight:700;color:#14233f;line-height:1.5}
+.stage{text-align:center;font-size:16px;font-weight:700;margin:2px 0 8px;color:#14233f}
+.grid{display:grid;grid-template-columns:32% 68%;border:1.5px solid var(--gold)}
+.hdr{background:var(--hdr);color:var(--gold);font-weight:700;font-size:15px;text-align:center;padding:5px 6px;border-bottom:1.5px solid var(--gold)}
+.hdr + .hdr{border-right:1.5px solid var(--gold)}
+.col{background:var(--panel);padding:10px 8px}
+.col.tree{border-left:1.5px solid var(--gold);padding:10px 8px 14px}
+/* العقد */
+.node{width:90%;margin:0 auto;border:2px solid;border-radius:8px;padding:6px 5px 7px;text-align:center;color:#fff}
+.node .nm{font-size:15px;font-weight:700;line-height:1.35}
+.node .gr{font-size:12px;line-height:1.35;opacity:.96}
+.node .badges{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}
+.pill{font-size:11px;line-height:1.35;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.92);color:#222;border:1px solid rgba(0,0,0,.18)}
+.pill.city{background:var(--purple);color:#fff;border-color:#9b59b6}
+.pill.warn{background:#fff1d6;color:#8a4b00;border-color:#e0a030}
+.pill.red{background:#fff;color:#a00000;border-color:#c00000}
+.pill.gold{background:#fff8dd;color:#6b5200;border-color:var(--gold)}
+.pill.name-ok{background:#e2f3df;color:#1d6b1d;border-color:#4a9e4a}
+.pill.name-bad{background:#FDE9D9;color:#a02020;border-color:#C0504D}
+.node.top{background:var(--g-top);border-color:var(--b-top)}
+.node.sahabi{background:var(--g-sahabi);border-color:var(--b-sahabi)}
+.node.thiqa{background:var(--g-thiqa);border-color:var(--b-thiqa)}
+.node.adl{background:var(--g-adl);border-color:var(--b-adl)}
+.node.jarh{background:var(--g-jarh);border-color:var(--b-jarh)}
+.node.mudallis{background:var(--g-mudallis);border-color:var(--b-mudallis)}
+.node.majruh{background:var(--g-majruh);border-color:var(--b-majruh)}
+.node.majhul{background:var(--g-majhul);border-color:var(--b-majhul)}
+.node.book{background:var(--g-book);border-color:var(--b-book)}
+.node.namebad{background:#FDE9D9;border-color:#C0504D;color:#7a1f1f}
+/* الأسهم */
+.edge{text-align:center;color:var(--e-normal);font-size:12px;line-height:1.25;margin:0 auto}
+.edge .ln{width:0;height:9px;border-right:1.5px solid currentColor;margin:0 auto}
+.edge .lb{font-weight:700}
+.edge .lb small{font-weight:400;font-size:11px}
+.edge.break{color:var(--e-break)} .edge.break .ln{border-right-style:dashed}
+.edge.mud{color:var(--e-mud)} .edge.mursal{color:var(--e-mursal)}
+/* البطاقات */
+.card{margin-bottom:9px}
+.ct{font-size:15px;font-weight:700;color:var(--hdr);line-height:1.45}
+.ct::before{content:"■ ";font-size:12px}
+.cl{font-size:13.5px;line-height:1.6;text-align:justify}
+.cl.warn{color:var(--warn)}
+.cl.ok{color:#1d6b1d}
+.cl.later{color:#444}
+/* الأقسام السفلية */
+.sec{margin-top:14px}
+.sec h3{margin:0 0 3px;font-size:17px;color:var(--hdr)}
+.sec ul{margin:0;padding:0 18px 0 0;list-style:none}
+.sec li{font-size:13.5px;line-height:1.6;text-align:justify;position:relative;padding-right:12px}
+.sec li::before{content:"•";position:absolute;right:0}
+.verdict{margin-top:12px;border:2px solid var(--verdict-border);background:var(--verdict-bg);padding:8px 12px 10px;font-size:14px;line-height:1.65}
+.verdict b{color:var(--hdr)}
+.fixed{margin-top:4px;text-align:center;color:var(--warn);font-weight:700;font-style:italic;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+
+<script id="tree-data" type="application/json">
+{
+  "theme": "grade",
+  "title": "الطريق (ك): عبد الله بن يوسف عن مالك • مخرجه البخاري • الصحيح، كتاب الحج ٢/١٦٢ (١٦٦٠)",
+  "stage": "(المرحلة الأولى • طريق واحد)",
+  "top": {
+    "label": "الخبر: كتاب عبد الملك إلى الحجاج ألّا يخالف ابن عمر في الحج",
+    "sub": "يوم عرفة، في موسم الحج"
+  },
+  "nodes": [
+    {
+      "name": "سالم بن عبد الله بن عمر",
+      "grade": "thiqa",
+      "gr": "ثبت عابد فاضل • ت ١٠٦هـ",
+      "badges": [
+        {
+          "t": "مدني",
+          "k": "city"
+        },
+        {
+          "t": "شاهد عيان",
+          "k": "gold"
+        },
+        {
+          "t": "أحد الفقهاء السبعة",
+          "k": "gold"
+        }
+      ]
+    },
+    {
+      "name": "الزهري: محمد بن مسلم بن شهاب",
+      "grade": "thiqa",
+      "gr": "الفقيه الحافظ متفق على جلالته وإتقانه • ت ١٢٥هـ",
+      "badges": [
+        {
+          "t": "مدني",
+          "k": "city"
+        },
+        {
+          "t": "وُصف بالتدليس (الثالثة)، وعنعن هنا",
+          "k": "warn"
+        }
+      ]
+    },
+    {
+      "name": "مالك بن أنس",
+      "grade": "thiqa",
+      "gr": "إمام دار الهجرة رأس المتقنين • ت ١٧٩هـ",
+      "badges": [
+        {
+          "t": "مدني",
+          "k": "city"
+        }
+      ]
+    },
+    {
+      "name": "عبد الله بن يوسف التنيسي",
+      "grade": "thiqa",
+      "gr": "ثقة متقن من أثبت الناس في الموطأ • ت ٢١٨هـ",
+      "badges": [
+        {
+          "t": "مصري",
+          "k": "city"
+        },
+        {
+          "t": "شيخ البخاري",
+          "k": "gold"
+        }
+      ]
+    }
+  ],
+  "book": {
+    "name": "البخاري",
+    "gr": "الصحيح ٢/١٦٢ (١٦٦٠)",
+    "badges": [
+      {
+        "t": "رواية أبي ذر الهروي",
+        "k": "gold"
+      }
+    ]
+  },
+  "edges": [
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "وأنا معه"
+        }
+      ]
+    },
+    {
+      "kind": "mud",
+      "labels": [
+        {
+          "t": "عن"
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "عن",
+          "ref": "(وعند النسائي: حدّثه)"
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "أخبرنا"
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "حدثنا"
+        }
+      ]
+    }
+  ],
+  "matn": "«كَتَبَ عَبْدُ الْمَلِكِ إِلَى الْحَجَّاجِ: أَنْ لَا يُخَالِفَ ابْنَ عُمَرَ فِي الْحَجِّ، فَجَاءَ ابْنُ عُمَرَ ﵁ وَأَنَا مَعَهُ، يَوْمَ عَرَفَةَ، حِينَ زَالَتِ الشَّمْسُ، فَصَاحَ عِنْدَ سُرَادِقِ الْحَجَّاجِ، فَخَرَجَ وَعَلَيْهِ مِلْحَفَةٌ مُعَصْفَرَةٌ، فَقَالَ: مَا لَكَ يَا أَبَا عَبْدِ الرَّحْمَنِ؟ فَقَالَ: الرَّوَاحَ إِنْ كُنْتَ تُرِيدُ السُّنَّةَ، قَالَ: هَذِهِ السَّاعَةَ؟ قَالَ: نَعَمْ، قَالَ: فَأَنْظِرْنِي حَتَّى أُفِيضَ عَلَى رَأْسِي ثُمَّ أَخْرُجُ، فَنَزَلَ حَتَّى خَرَجَ الْحَجَّاجُ، فَسَارَ بَيْنِي وَبَيْنَ أَبِي، فَقُلْتُ: إِنْ كُنْتَ تُرِيدُ السُّنَّةَ فَاقْصُرِ الْخُطْبَةَ وَعَجِّلِ الْوُقُوفَ، فَجَعَلَ يَنْظُرُ إِلَى عَبْدِ اللهِ، فَلَمَّا رَأَى ذَلِكَ عَبْدُ اللهِ قَالَ: صَدَقَ». ولأبي ذر عن الكشميهني: «فانظرني» (إرشاد الساري ٣/١٩٧).",
+  "cards": [
+    {
+      "title": "سالم بن عبد الله بن عمر • ثبت • ت ١٠٦هـ",
+      "lines": [
+        {
+          "k": "text",
+          "s": "ابن أبي حاتم (٤/١٨٤): «روى عن أبيه وأبي هريرة وعائشة روى عنه الزهري ونافع»، ولم يذكر فيه جرحاً ولا تعديلاً."
+        },
+        {
+          "k": "later",
+          "s": "التقريب (ص٢٢٦): «أحد الفقهاء السبعة وكان ثبتا عابدا فاضلا كان يشبه بأبيه في الهدي والسمت»."
+        },
+        {
+          "k": "text",
+          "s": "في المتن: «فَجَاءَ ابْنُ عُمَرَ وَأَنَا مَعَهُ»، ثم كلّم الحجاج بنفسه: «فَقُلْتُ: إِنْ كُنْتَ تُرِيدُ السُّنَّةَ...»."
+        }
+      ]
+    },
+    {
+      "title": "الزهري • متفق على جلالته • ت ١٢٥هـ",
+      "lines": [
+        {
+          "k": "text",
+          "s": "مالك (الجرح والتعديل ٨/٧٢): «بقي ابن شهاب وماله في الدنيا نظير»."
+        },
+        {
+          "k": "text",
+          "s": "عمر بن عبد العزيز (٨/٧٢): «لم يبق احد اعلم بسنة ماضية منه»."
+        },
+        {
+          "k": "later",
+          "s": "التقريب (ص٥٠٦): «الفقيه الحافظ متفق على جلالته وإتقانه [وثبته]»."
+        },
+        {
+          "k": "warn",
+          "s": "طبقات المدلسين لابن حجر (ص٤٥، المرتبة الثالثة): «وصفه الشافعي والدارقطني وغير واحد بالتدليس»."
+        },
+        {
+          "k": "warn",
+          "s": "روى هنا عن سالم بالعنعنة في كل الطرق المتصلة التي وُقف عليها. والتصريح «أَخْبَرَنِي سَالِمٌ» ورد في تعليق البخاري (١٦٦٢) عن الليث عن عقيل عنه."
+        }
+      ]
+    },
+    {
+      "title": "مالك بن أنس • إمام • ت ١٧٩هـ",
+      "lines": [
+        {
+          "k": "text",
+          "s": "عبد الرحمن بن مهدي (الجرح والتعديل ١/١١): «أئمة الناس في زماننا أربعة، سفيان الثوري بالكوفة، ومالك بالحجاز...»."
+        },
+        {
+          "k": "later",
+          "s": "التقريب (ص٥١٦): «إمام دار الهجرة رأس المتقنين وكبير المتثبتين»."
+        }
+      ]
+    },
+    {
+      "title": "عبد الله بن يوسف التنيسي • ثقة متقن • ت ٢١٨هـ",
+      "lines": [
+        {
+          "k": "text",
+          "s": "أبو حاتم (الجرح والتعديل ٥/٢٠٥): «هو أتقن من مروان الطاطري، وهو ثقة»."
+        },
+        {
+          "k": "later",
+          "s": "التقريب (ص٣٣٠): «ثقة متقن من أثبت الناس في الموطأ»."
+        }
+      ]
+    },
+    {
+      "title": "البخاري • الصحيح ٢/١٦٢ (١٦٦٠)",
+      "lines": [
+        {
+          "k": "text",
+          "s": "«حدثنا عبد الله بن يوسف»: سماع مباشر من شيخه."
+        },
+        {
+          "k": "text",
+          "s": "رواية أبي ذر، وهي المستوى الأول في منهجنا. وفروقها اللفظية (إرشاد الساري ٣/١٩٧-١٩٨) لا تمسّ جملة كتاب عبد الملك."
+        }
+      ]
+    },
+    {
+      "title": "مخارج أخرى ترجع إلى مالك عن الزهري عن سالم",
+      "lines": [
+        {
+          "k": "text",
+          "s": "الموطأ برواية القعنبي (المستوى الثاني)، عند ابن عبد البر في جامع بيان العلم ١/٤٨٦: «قَرَأْتُ عَلَى مَالِكٍ»."
+        },
+        {
+          "k": "text",
+          "s": "الموطأ برواية يحيى ١/٣٩٩، وبرواية أبي مصعب ١/٥٦١."
+        },
+        {
+          "k": "text",
+          "s": "النسائي (٣٠٠٥) ٥/٢٥٢ عن يونس بن عبد الأعلى (ثقة) عن أشهب (ثقة فقيه)، وفيه: «أَنَّ ابْنَ شِهَابٍ حَدَّثَهُ». وابن خزيمة (٢٨١٤)."
+        },
+        {
+          "k": "warn",
+          "s": "كلها ترجع إلى مالك، فهي طريق واحد مهما تعددت الكتب."
+        }
+      ]
+    }
+  ],
+  "connection": [
+    "البخاري ← عبد الله بن يوسف: «حدثنا».",
+    "عبد الله بن يوسف ← مالك: «أخبرنا».",
+    "مالك ← الزهري: «عن»، وفي رواية النسائي من طريق أشهب: «أَنَّ ابْنَ شِهَابٍ حَدَّثَهُ».",
+    "الزهري ← سالم: «عن» في كل الطرق المتصلة؛ وذكر ابن أبي حاتم الزهري فيمن روى عن سالم؛ والتصريح بالإخبار في تعليق البخاري (١٦٦٢) وحده. [موضع حكمك: حكم عنعنة الزهري هنا وفق المنهج]",
+    "سالم ← الخبر: «وَأَنَا مَعَهُ»، شهادة عيان، وكان طرفاً في الحوار."
+  ],
+  "verdict": "[مسودة: يُكتب الحكم على هذا الطريق بعد مراجعة Med واعتماده]"
+}
+</script>
+
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('tree-data').textContent);
+  document.documentElement.setAttribute('data-theme', D.theme || 'grade');
+  var FIXED = '«هذا الحكم بحسب منهجنا على هذا الإسناد وحده، ولا يعني الحكم على المتن، إذ قد يكون للحديث طرق أخرى».';
+  var GRADES = ['top','sahabi','thiqa','adl','jarh','mudallis','majruh','majhul','book'];
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function badges(list){
+    if(!list||!list.length) return null;
+    var w=el('div','badges');
+    list.forEach(function(b){ w.appendChild(el('span','pill '+(b.k&&b.k!=='plain'?b.k:''), b.t)); });
+    return w;
+  }
+  function node(cls, name, gr, bl){
+    if(GRADES.indexOf(cls.split(' ')[0])<0) console.error('grade غير معروف: '+cls);
+    var n=el('div','node '+cls);
+    n.appendChild(el('div','nm',name));
+    if(gr) n.appendChild(el('div','gr',gr));
+    var b=badges(bl); if(b) n.appendChild(b);
+    return n;
+  }
+  function edge(e){
+    var d=el('div','edge '+(e.kind==='break'?'break':e.kind==='mud'?'mud':e.kind==='mursal'?'mursal':''));
+    d.appendChild(el('div','ln'));
+    e.labels.forEach(function(l){
+      var lb=el('div','lb','▼ '+l.t+' ▼');
+      if(l.ref){ var s=el('small',null,' '+l.ref); lb.appendChild(s); }
+      d.appendChild(lb);
+    });
+    d.appendChild(el('div','ln'));
+    return d;
+  }
+  var page=document.getElementById('page');
+  page.appendChild(el('div','title',D.title));
+  page.appendChild(el('div','stage',D.stage));
+  var grid=el('div','grid'); page.appendChild(grid);
+  grid.appendChild(el('div','hdr','مشجرة الإسناد'));
+  grid.appendChild(el('div','hdr','تحليل الرواة • أقوال المتقدمين ثم المتأخرين • التنبيهات'));
+  // عمود المشجرة
+  var tree=el('div','col tree'); grid.appendChild(tree);
+  var chain=[ {cls:'top', name:D.top.label, gr:D.top.sub, b:D.top.badges} ];
+  D.nodes.forEach(function(n){ chain.push({cls:n.grade+(n.nameBad?' namebad':''), name:n.name, gr:n.gr, b:n.badges}); });
+  chain.push({cls:'book', name:D.book.name, gr:D.book.gr, b:D.book.badges});
+  if(D.edges.length!==chain.length-1) console.error('عدد الأسهم يجب أن يساوي عدد العقد ناقص واحد: '+D.edges.length+' مقابل '+(chain.length-1));
+  chain.forEach(function(c,i){
+    tree.appendChild(node(c.cls,c.name,c.gr,c.b));
+    if(i<D.edges.length) tree.appendChild(edge(D.edges[i]));
+  });
+  // عمود التحليل
+  var an=el('div','col'); grid.appendChild(an);
+  if(D.matn){ var m=el('div','card'); m.appendChild(el('div','ct','المتن')); m.appendChild(el('div','cl',D.matn)); an.appendChild(m); }
+  D.cards.forEach(function(c){
+    var k=el('div','card'); k.appendChild(el('div','ct',c.title));
+    c.lines.forEach(function(l){ k.appendChild(el('div','cl '+(l.k&&l.k!=='text'?l.k:''), l.s)); });
+    an.appendChild(k);
+  });
+  // الاتصال والسماع
+  var s1=el('div','sec'); s1.appendChild(el('h3',null,'دراسة الاتصال والسماع:'));
+  var ul=el('ul'); D.connection.forEach(function(t){ ul.appendChild(el('li',null,t)); }); s1.appendChild(ul); page.appendChild(s1);
+  // الحكم
+  var v=el('div','verdict'); var b=el('b',null,'الحكم على الطريق: '); v.appendChild(b); v.appendChild(document.createTextNode(D.verdict));
+  v.appendChild(el('div','fixed',FIXED)); page.appendChild(v);
+})();
+</script>
+</body>
+</html>
