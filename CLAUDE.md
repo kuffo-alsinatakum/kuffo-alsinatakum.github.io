@@ -45,6 +45,10 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - Never write, summarize, rephrase, or translate religious content (verses, hadith, gradings, scholarly quotes) on your own. Only insert text Med provides, exactly as given.
 - No independent conclusions. Med links the evidence and draws conclusions.
 
+## Methodology rules set by Med
+- **Sahih al-Bukhari, Abu Dharr al-Harawi recension (Med, 2 Dec 2026):** under the site's methodology, every narration in it is sahih and needs no isnad study. In an isnad tree for a Bukhari route, the verdict follows route (أ) of the al-Hajjaj research: «صحيح، أخرجه البخاري في صحيحه. يثبت ...».
+- **'An'ana of a mudallis inside Bukhari (Med, 2 Dec 2026):** treat it as established hearing, following al-Nawawi, al-Taqrib wa al-Taysir p. 39: «وما كان في الصحيحين وشبههما عن المدلسين بعن محمول على ثبوت السماع من جهة أخرى». Med's decision: this applies to al-Bukhari only, not to Sahih Muslim or any other book.
+
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
 - For a page with a new design, build one page first as a model and get Med's approval before repeating it on other files or languages. Pages that follow an existing model (for example a new figure built like the al-Fatih and Baybars pages) skip this step.
