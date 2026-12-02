@@ -46,8 +46,8 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - No independent conclusions. Med links the evidence and draws conclusions.
 
 ## Methodology rules set by Med
-- **Sahih al-Bukhari, Abu Dharr al-Harawi recension (Med, 2 Dec 2026):** under the site's methodology, every narration in it is sahih and needs no isnad study. In an isnad tree for a Bukhari route, the verdict follows route (أ) of the al-Hajjaj research: «صحيح، أخرجه البخاري في صحيحه. يثبت ...».
-- **'An'ana of a mudallis inside Bukhari (Med, 2 Dec 2026):** treat it as established hearing, following al-Nawawi, al-Taqrib wa al-Taysir p. 39: «وما كان في الصحيحين وشبههما عن المدلسين بعن محمول على ثبوت السماع من جهة أخرى». Med's decision: this applies to al-Bukhari only, not to Sahih Muslim or any other book.
+- **Sahih al-Bukhari, Abu Dharr al-Harawi recension (Med, 2 Dec 2026), a site-wide rule for the research on every figure:** every narration al-Bukhari placed in his Sahih is sahih under the site's methodology. Never study the isnad of such a narration: no narrator analysis, no isnad tree, no verdict on its chain. Cite it as «أخرجه البخاري في صحيحه» with its number.
+- Supporting basis Med adopted (2 Dec 2026), for al-Bukhari only, not Sahih Muslim or any other book: a mudallis's 'an'ana inside Bukhari counts as established hearing, per al-Nawawi, al-Taqrib wa al-Taysir p. 39: «وما كان في الصحيحين وشبههما عن المدلسين بعن محمول على ثبوت السماع من جهة أخرى».
 
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
