@@ -44,6 +44,8 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 ## Content rules (strict)
 - Never write, summarize, rephrase, or translate religious content (verses, hadith, gradings, scholarly quotes) on your own. Only insert text Med provides, exactly as given.
 - No independent conclusions. Med links the evidence and draws conclusions.
+- Never accept, strengthen or "prefer" a report because it has several routes or several origins (تعدد الطرق أو المخارج). A report is accepted only if one isnad passes Med's criteria on its own. Never write that the "origin" of an event is likely, widespread or mustafid because several unaccepted routes agree (Med, 2 Dec 2026). This applies to every research page in the project.
+- Apply Med's acceptance criteria literally, exactly as he states them. Do not add your own reasoning (ijtihad), soften a criterion, or reinterpret it. If a criterion seems not to fit a case, ask Med before writing anything.
 
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
