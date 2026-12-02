@@ -47,6 +47,15 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - Never accept, strengthen or "prefer" a report because it has several routes or several origins (تعدد الطرق أو المخارج). A report is accepted only if one isnad passes Med's criteria on its own. Never write that the "origin" of an event is likely, widespread or mustafid because several unaccepted routes agree (Med, 2 Dec 2026). This applies to every research page in the project.
 - Apply Med's acceptance criteria literally, exactly as he states them. Do not add your own reasoning (ijtihad), soften a criterion, or reinterpret it. If a criterion seems not to fit a case, ask Med before writing anything.
 
+## Methodology rules set by Med
+- **Sahih al-Bukhari, Abu Dharr al-Harawi recension (Med, 2 Dec 2026), a site-wide rule for the research on every figure:** every narration al-Bukhari placed in his Sahih is sahih under the site's methodology. Never study the isnad of such a narration: no narrator analysis, no isnad tree, no verdict on its chain. Cite it as «أخرجه البخاري في صحيحه» with its number.
+- Supporting basis Med adopted (2 Dec 2026), for al-Bukhari only, not Sahih Muslim or any other book: a mudallis's 'an'ana inside Bukhari counts as established hearing, per al-Nawawi, al-Taqrib wa al-Taysir p. 39: «وما كان في الصحيحين وشبههما عن المدلسين بعن محمول على ثبوت السماع من جهة أخرى».
+- **Isnad verdicts (Med, 2 Dec 2026):** Med asks Claude to study chains outside al-Bukhari and to propose a verdict for each route by applying Med's written conditions (for level 3: full chain, and each narrator checked for tashayyu', lying, weakness, tadlis, established hearing and bid'a, and no conflict with al-Bukhari or Malik). This is the one exception to the content rule above: the verdict is a proposal, Med approves it before it is used, and every narrator statement is quoted verbatim from its source.
+- **Al-Waqidi (Med, 2 Dec 2026):** every time al-Waqidi is named in site text, add «المتهم بالكذب» (or «الذي كذّبه الكثيرون») right after his name. Not inside verbatim quotes, book titles, a heading that asks who he is, or source-list labels.
+- **Wording of a negative verdict (Med, 2 Dec 2026):** for any route outside al-Bukhari, never write «ضعيف» as the verdict.
+  - If the chain has a liar, a narrator accused of lying, a matruk narrator or an unknown (majhul) narrator, do not write «غير مقبول بحسب منهجنا»: name each such narrator with his defect, e.g. «فيه الواقدي المتهم بالكذب، وهو متروك» or «فيه مجهولان: فلان وفلان».
+  - Otherwise write «غير مقبول بحسب منهجنا» followed by the reasons. When the shortfall is only Med's stricter condition (e.g. hearing not established), say so, e.g. «لم يتحقق شرط ثبوت السماع».
+
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
 - For a page with a new design, build one page first as a model and get Med's approval before repeating it on other files or languages. Pages that follow an existing model (for example a new figure built like the al-Fatih and Baybars pages) skip this step.
