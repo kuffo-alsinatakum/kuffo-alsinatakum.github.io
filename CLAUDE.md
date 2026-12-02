@@ -48,6 +48,8 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 ## Methodology rules set by Med
 - **Sahih al-Bukhari, Abu Dharr al-Harawi recension (Med, 2 Dec 2026), a site-wide rule for the research on every figure:** every narration al-Bukhari placed in his Sahih is sahih under the site's methodology. Never study the isnad of such a narration: no narrator analysis, no isnad tree, no verdict on its chain. Cite it as «أخرجه البخاري في صحيحه» with its number.
 - Supporting basis Med adopted (2 Dec 2026), for al-Bukhari only, not Sahih Muslim or any other book: a mudallis's 'an'ana inside Bukhari counts as established hearing, per al-Nawawi, al-Taqrib wa al-Taysir p. 39: «وما كان في الصحيحين وشبههما عن المدلسين بعن محمول على ثبوت السماع من جهة أخرى».
+- **Isnad verdicts (Med, 2 Dec 2026):** Med asks Claude to study chains outside al-Bukhari and to propose a verdict for each route by applying Med's written conditions (for level 3: full chain, and each narrator checked for tashayyu', lying, weakness, tadlis, established hearing and bid'a, and no conflict with al-Bukhari or Malik). This is the one exception to the content rule above: the verdict is a proposal, Med approves it before it is used, and every narrator statement is quoted verbatim from its source.
+- **Wording of a negative verdict (Med, 2 Dec 2026):** for any route outside al-Bukhari, never write «ضعيف». Write «غير مقبول بحسب منهجنا» followed by the reasons. When the shortfall is only Med's stricter condition (e.g. hearing not established), say so, e.g. «لم يتحقق شرط ثبوت السماع».
 
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
