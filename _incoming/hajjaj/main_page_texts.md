@@ -18,8 +18,6 @@
 
 توفي بواسط في رمضان سنة ٩٥هـ، وهو ابن ثلاث وخمسين سنة. (خليفة ص٣٠٧: https://shamela.ws/book/6615/259)
 
-وتُدرس في الصفحات التالية التهم المنسوبة إليه، كلٌّ بأسانيدها، على منهج الموقع.
-
 ## English
 
 He is Abu Muhammad al-Hajjaj ibn Yusuf ibn al-Hakam ibn Abi 'Aqil al-Thaqafi, of the tribe of Thaqif. He governed the Hijaz for 'Abd al-Malik ibn Marwan, who then appointed him over Iraq and later added Khurasan and Sijistan to his authority, so that he was governor of the entire East for about twenty years. Al-Walid ibn 'Abd al-Malik kept him in office until his death.
@@ -37,8 +35,6 @@ His main established achievements:
 
 He died in Wasit in Ramadan 95 AH, at the age of fifty-three. (Khalifa p. 307)
 
-The following pages study the accusations made against him, each with its chains of transmission, according to the methodology of this site.
-
 ## Türkçe
 
 Ebû Muhammed Haccâc b. Yûsuf b. el-Hakem b. Ebû Akîl es-Sekafî'dir; Sakîf kabilesindendir. Abdülmelik b. Mervân adına Hicaz valiliği yaptı; Abdülmelik onu sonra Irak'a atadı, ardından Horasan ve Sicistan'ı da yönetimine kattı. Böylece yaklaşık yirmi yıl bütün Doğu'nun valisi oldu. Velîd b. Abdülmelik de onu ölünceye kadar görevinde bıraktı.
@@ -55,5 +51,3 @@ Başlıca sabit başarıları:
 - İmar ve tarıma önem verdi: Sîn kanalını kazdırdı ve araziyi su altında bırakan Batâih yarıklarını kapatmaya çalıştı. (Fütûhu'l-Büldân s. 284, 288)
 
 Ramazan 95 H.'de Vâsıt'ta elli üç yaşında vefat etti. (Halîfe s. 307)
-
-Sonraki sayfalarda ona isnat edilen ithamlar, her biri isnadlarıyla birlikte, sitenin metodolojisine göre incelenmektedir.
