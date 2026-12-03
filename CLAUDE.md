@@ -69,6 +69,7 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - If something essential is missing (a text, a translation or an image), collect every missing item into one single message instead of asking one at a time.
 - When the work is done, show one short plain-language summary of everything that changed and wait for Med's approval before committing.
 - Never push to main without Med's explicit approval.
+- After Med approves the summary of changes, Claude publishes to main itself (by pushing or by merging a pull request) and checks the deployment. Med does not need to press merge (Med, 3 Dec 2026).
 - After adding images, confirm the file actually exists in images/ with the exact name and letter case used in the HTML.
 - Do not change the contact form (Web3Forms) setup or the visitor counter unless asked.
 - If an update does not appear on the live site, check the GitHub Pages deployment status before changing code.
