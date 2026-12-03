@@ -55,6 +55,7 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - **Wording of a negative verdict (Med, 2 Dec 2026):** for any route outside al-Bukhari, never write «ضعيف» as the verdict.
   - If the chain has a liar, a narrator accused of lying, a matruk narrator or an unknown (majhul) narrator, do not write «غير مقبول بحسب منهجنا»: name each such narrator with his defect, e.g. «فيه الواقدي المتهم بالكذب، وهو متروك» or «فيه مجهولان: فلان وفلان».
   - Otherwise write «غير مقبول بحسب منهجنا» followed by the reasons. When the shortfall is only Med's stricter condition (e.g. hearing not established), say so, e.g. «لم يتحقق شرط ثبوت السماع».
+- **Narrators accused of lying or fabrication (Med, 3 Dec 2026):** when an early critic states explicitly that a narrator lies or fabricates hadith (e.g. al-Waqidi: Ibn Rahawayh «ممن يضع الحديث»), his report is still studied, to show why it is rejected, but its verdict is «موضوع» or «مكذوب», never «لم يثبت بإسناد مقبول». Name the narrator and his charge, and quote the critic. Nothing is built on such a report afterwards: it is not a supporting indication (قرينة) for either side, and it does not count against the argument from silence. A narrator described only as «متروك» or «ليس بثقة» stays under the negative-verdict rule above. Narrators accused of tashayyu' and unknown (majhul) narrators are always named with their defect, everywhere.
 
 ## Working rules
 - Do not modify the code of a section until Med explicitly says "انتهيت" (I'm done) for that section.
