@@ -7,21 +7,23 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Al-Hajjaj ibn Yusuf al-Thaqafi (d. 95 AH): his life, his main established achievements, and the claims made against him, examined by the site's criteria.">
+<meta name="description" content="Al-Hajjaj ibn Yusuf al-Thaqafi (d. 95 AH): his established achievements with their sources, and the claims made about him, each studied on its own page by the site's methodology.">
 <link rel="canonical" href="https://kuffo-alsinatakum.github.io/en/figures/al-hajjaj.html">
 <link rel="alternate" hreflang="ar" href="https://kuffo-alsinatakum.github.io/figures/al-hajjaj.html">
 <link rel="alternate" hreflang="en" href="https://kuffo-alsinatakum.github.io/en/figures/al-hajjaj.html">
+<link rel="alternate" hreflang="tr" href="https://kuffo-alsinatakum.github.io/tr/figures/al-hajjaj.html">
 <link rel="alternate" hreflang="x-default" href="https://kuffo-alsinatakum.github.io/figures/al-hajjaj.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kuffo Alsinatakum">
 <meta property="og:title" content="Al-Hajjaj ibn Yusuf al-Thaqafi | Kuffo Alsinatakum">
-<meta property="og:description" content="Al-Hajjaj ibn Yusuf al-Thaqafi (d. 95 AH): his life, his main established achievements, and the claims made against him, examined by the site's criteria.">
+<meta property="og:description" content="Al-Hajjaj ibn Yusuf al-Thaqafi (d. 95 AH): his established achievements with their sources, and the claims made about him, each studied on its own page by the site's methodology.">
 <meta property="og:url" content="https://kuffo-alsinatakum.github.io/en/figures/al-hajjaj.html">
 <meta property="og:image" content="https://kuffo-alsinatakum.github.io/images/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,17 +72,10 @@
     .topbar .brandmark{font-size:1.02rem; order:-1; margin-bottom:6px;}
   }
   .langswitch{display:flex; gap:6px;}
-  .langswitch button, .langswitch a{
-    background:none;
-    border:1px solid rgba(245,239,224,0.3);
-    color:rgba(245,239,224,0.75);
-    font-size:0.78rem;
-    padding:3px 10px;
-    border-radius:14px;
-    cursor:pointer;
-    font-family:inherit;
-    text-decoration:none;
-    display:inline-block;
+  .langswitch button, .langswitch a, .langswitch span{
+    background:none; border:1px solid rgba(245,239,224,0.3); color:rgba(245,239,224,0.75);
+    font-size:0.78rem; padding:3px 10px; border-radius:14px; cursor:pointer; font-family:inherit;
+    text-decoration:none; display:inline-block;
   }
   .langswitch button:disabled{opacity:0.4; cursor:not-allowed;}
   .langswitch .active{background:var(--gold); color:var(--olive-deep); border-color:var(--gold); font-weight:600;}
@@ -157,7 +152,6 @@
   figure.hero-painting.portrait img{ max-width:460px; margin:0 auto; }
   figure.hero-painting figcaption{ margin-top:10px; font-size:0.85rem; color:var(--copper); }
 
-  /* ===== Figure bio card ===== */
   .bio-card{
     background:#fff; border:1px solid var(--line); border-radius:8px;
     padding:28px 30px; box-shadow:0 4px 16px rgba(27,58,47,0.06); margin-bottom:36px;
@@ -171,7 +165,6 @@
     color:var(--copper); padding:3px 10px; border-radius:10px; border:1px dashed var(--copper);
   }
 
-  /* ===== Claims list (LEVEL 2: distinct from figure cards) ===== */
   .section-heading{text-align:center; margin:0 0 26px;}
   .section-heading h2{font-size:1.4rem; color:var(--olive-deep); margin:0 0 8px; font-weight:700;}
   .section-heading p{color:var(--copper); max-width:var(--max-w); margin:0 auto; font-size:0.95rem;}
@@ -195,8 +188,16 @@
   .claim-row .claim-text{flex:1; font-size:1rem; font-weight:600;}
   .claim-row .claim-arrow{flex-shrink:0; color:var(--gold); opacity:0.75;}
   .claim-row .claim-arrow svg{width:18px; height:18px;}
-  .claim-row.soon{opacity:0.55; cursor:default;}
-  .claim-row.soon:hover{background:var(--olive-deep); transform:none; padding-inline-start:22px;}
+
+  footer{background:var(--olive-deep); color:rgba(245,239,224,0.75); padding:36px 24px 24px; margin-top:40px; text-align:center; font-size:0.88rem;}
+  footer .meta{opacity:0.7;}
+
+  @media (max-width:600px){
+    .bio-card{padding:22px 18px;}
+    header.page-hero{padding:20px 18px 16px;}
+    .claim-row{padding:13px 16px; gap:12px;}
+    .claim-row .claim-text{font-size:0.94rem;}
+  }
 
   #lightbox{
     display:none; position:fixed; inset:0; background:rgba(18,40,31,0.92); z-index:200;
@@ -252,7 +253,7 @@
     <div class="langswitch">
       <a href="../../figures/al-hajjaj.html">العربية</a>
       <span class="active">English</span>
-      <button disabled title="Yakında">Türkçe</button>
+      <a href="../../tr/figures/al-hajjaj.html">Türkçe</a>
     </div>
     <div class="visitor-counter">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -307,57 +308,68 @@
 <main>
 
   <figure class="hero-painting zoomable">
-    <img src="../../images/hajjaj-campaigns-en.webp" width="1312" height="1199" alt="Imaginative map titled Al-Hajjaj ibn Yusuf: Umayyad Expansion Campaigns in the East, showing Iraq, Khurasan, Transoxiana, Sijistan, Makran and Sindh, with a horseman on a white horse in front of an army" onclick="openLightbox(this.src, true)" decoding="async">
+    <img src="../../images/hajjaj-campaigns-en.webp" width="1312" height="1199" alt="Imaginative map titled Al-Hajjaj ibn Yusuf: Umayyad Expansion Campaigns in the East, showing Iraq, Khurasan, Transoxiana, Sijistan, Makran and Sindh, with a rider on a white horse in front of an army" onclick="openLightbox(this.src, true)" decoding="async">
     <figcaption>An imaginative painting of the Umayyad expansion campaigns in the East, not a documented historical image (click to enlarge).</figcaption>
   </figure>
 
   <div class="bio-card">
-    <p>He is Abu Muhammad al-Hajjaj ibn Yusuf ibn al-Hakam ibn Abi 'Aqil al-Thaqafi, of the tribe of Thaqif. He governed the Hijaz for 'Abd al-Malik ibn Marwan, who then appointed him over Iraq and later added Khurasan and Sijistan to his authority, so that he was governor of the entire East for about twenty years. Al-Walid ibn 'Abd al-Malik kept him in office until his death.</p>
-    <p><b>His main established achievements:</b></p>
+    <p>He is Abu Muhammad al-Hajjaj ibn Yusuf ibn al-Hakam ibn Abi 'Aqil al-Thaqafi, of the tribe of Thaqif. He governed the Hijaz for Abd al-Malik ibn Marwan, who then appointed him over Iraq and later added Khurasan and Sijistan to his charge, so that he was his governor over the whole of the East for about twenty years. Al-Walid ibn Abd al-Malik kept him in office until he died.</p>
+    <p><b>His most notable established achievements:</b></p>
     <ul>
-      <li>He led 'Abd al-Malik ibn Marwan's army in ending the division after the death of Mus'ab ibn al-Zubayr, so that the state returned to a single caliph in 73 AH; he led the Hajj in 72 AH. <span class="src">(<a href="https://shamela.ws/book/6615/220" target="_blank" rel="noopener">Khalifa ibn Khayyat, al-Tarikh p. 268</a>)</span></li>
+      <li>He led the army of Abd al-Malik ibn Marwan in ending the division after the killing of Mus'ab ibn al-Zubayr, so that the state returned to a single caliph in 73 AH, and he led the people in Hajj in 72 AH. <span class="src">(<a href="https://shamela.ws/book/6615/220" target="_blank" rel="noopener">Khalifa ibn Khayyat, al-Tarikh p. 268</a>)</span></li>
       <li>His governorship of Iraq and the East, with Khurasan and Sijistan added to it. <span class="src">(<a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">Khalifa p. 295</a>)</span></li>
-      <li>He appointed Qutayba ibn Muslim al-Bahili over Khurasan in 86 AH, which led to the conquests of Transoxiana, the last being the second campaign against al-Shash in 95 AH. <span class="src">(Khalifa pp. <a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">295</a>, <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">307</a>)</span></li>
-      <li>The conquest of Sindh: he appointed Mujja'a ibn Si'r over the Makran frontier, who conquered parts of Qandabil; then he equipped Muhammad ibn al-Qasim al-Thaqafi with six thousand Syrian troops and everything he needed, following up with letters every three days, until Daybul and then Multan were conquered in 95 AH. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">al-Baladhuri, Futuh al-Buldan pp. 419-423</a>; <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Khalifa p. 307</a>)</span></li>
-      <li>He came to the aid of Muslim women captured by pirates of Daybul: when he heard that one of them had cried "O Hajjaj!", he answered "Here I am!", demanded them from the king of Sindh, and then sent armies. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Futuh al-Buldan p. 419</a>)</span></li>
-      <li>He built the city of Wasit in 83 or 84 AH, with its mosque and palace, at a point midway between Kufa, Basra and Ahvaz. <span class="src">(<a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">Futuh al-Buldan p. 284</a>)</span></li>
-      <li>He had the tax registers of Iraq transferred from Persian to Arabic by his secretary Salih ibn 'Abd al-Rahman. <span class="src">(<a href="https://shamela.ws/book/12221/291" target="_blank" rel="noopener">Futuh al-Buldan p. 294</a>)</span></li>
-      <li>He set up a mint in Iraq and struck dirhams inscribed "In the name of God," and later "God is One, God the Eternal Refuge." <span class="src">(<a href="https://shamela.ws/book/12221/447" target="_blank" rel="noopener">Futuh al-Buldan p. 450</a>)</span></li>
-      <li>He cared for building and agriculture: he dug the al-Sin canal and worked to seal the breaches of the Marshes that had flooded the land. <span class="src">(Futuh al-Buldan pp. <a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">284</a>, <a href="https://shamela.ws/book/12221/285" target="_blank" rel="noopener">288</a>)</span></li>
+      <li>He appointed Qutayba ibn Muslim al-Bahili over Khurasan in 86 AH, which led to the conquests of Transoxiana, the last of them the second campaign against al-Shash in 95 AH. <span class="src">(Khalifa <a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">p. 295</a> and <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">307</a>)</span></li>
+      <li>The conquest of Sindh: he appointed Mujja'a ibn Si'r over the frontier of Makran, who conquered parts of Qandabil; then he equipped Muhammad ibn al-Qasim al-Thaqafi with six thousand soldiers from Syria and everything he needed, and followed him up with letters every three days, until al-Daybul and then Multan were conquered in 95 AH. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Al-Baladhuri, Futuh al-Buldan pp. 419-423</a>; <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Khalifa p. 307</a>)</span></li>
+      <li>He came to the aid of Muslim women taken captive by the pirates of al-Daybul. When he heard that one of them had cried out "O Hajjaj!", he said "Here I am!", demanded them from the king of Sindh, and then sent the armies. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Futuh al-Buldan p. 419</a>)</span></li>
+      <li>He built the city of Wasit in 83 or 84 AH, with its mosque and its palace, at a central point between Kufa, Basra and al-Ahwaz. <span class="src">(<a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">Futuh al-Buldan p. 284</a>)</span></li>
+      <li>He had the land-tax register (diwan al-kharaj) of Iraq transferred from Persian into Arabic by his secretary Salih ibn Abd al-Rahman. <span class="src">(<a href="https://shamela.ws/book/12221/291" target="_blank" rel="noopener">Futuh al-Buldan p. 294</a>)</span></li>
+      <li>He set up a mint in Iraq and struck dirhams inscribed "In the name of Allah" and then "Allah is One, Allah is the Eternal Refuge." <span class="src">(<a href="https://shamela.ws/book/12221/447" target="_blank" rel="noopener">Futuh al-Buldan p. 450</a>)</span></li>
+      <li>His care for building and agriculture: he dug the Nahr al-Sin canal and worked to close the breaches of the marshes (al-Bata'ih) that had flooded the land. <span class="src">(Futuh al-Buldan <a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">p. 284</a> and <a href="https://shamela.ws/book/12221/285" target="_blank" rel="noopener">288</a>)</span></li>
     </ul>
     <p>He died in Wasit in Ramadan 95 AH, at the age of fifty-three. <span class="src">(<a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Khalifa p. 307</a>)</span></p>
   </div>
 
   <div class="section-heading">
-    <h2>Claims Related to This Figure</h2>
-    <p>Each claim below is analyzed on its own dedicated page, according to the site's adopted standards and criteria.</p>
+    <h2>Claims About This Figure</h2>
+    <p>Each claim below is analyzed on its own page according to the standards and criteria adopted on this site.</p>
   </div>
 
   <div class="claims-list">
 
-    <a class="claim-row" href="al-hajjaj-kaaba.html">
+    <a class="claim-row" href="../../figures/al-hajjaj-kaaba.html">
       <span class="claim-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
       </span>
-      <span class="claim-text">The Accusation of Bombarding the Kaaba with the Mangonel</span>
+      <span class="claim-text">The Accusation of Bombarding the Kaaba With Catapults (in Arabic)</span>
       <span class="claim-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
     </a>
 
-    <div class="claim-row soon" aria-disabled="true">
+    <a class="claim-row" href="../../figures/al-hajjaj-iraq-sermon.html">
       <span class="claim-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
       </span>
-      <span class="claim-text">Al-Hajjaj's Sermon to the People of Iraq (English version coming soon)</span>
+      <span class="claim-text">Al-Hajjaj's Sermon to the People of Iraq (in Arabic)</span>
       <span class="claim-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
-    </div>
+    </a>
+
+    <a class="claim-row" href="al-hajjaj-ibn-al-zubayr.html">
+      <span class="claim-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      </span>
+      <span class="claim-text">The Killing of Ibn al-Zubayr: Did al-Hajjaj Order It, and Was He Condemned for It?</span>
+      <span class="claim-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+    </a>
 
   </div>
 
 </main>
+
 
 <footer>
   <p class="meta">© Kuffo Alsinatakum. All research is reviewed and continuously updated.</p>
@@ -406,22 +418,22 @@
     a.remove();
   }
 
-(function(){
-  const counterEl = document.getElementById('visitorCount');
-  if(!counterEl) return;
-  const namespace = 'kuffo-alsinatakum-github-io';
-  const key = 'site-visits';
-  fetch(`https://countapi.mileshilliard.com/api/v1/hit/${namespace}_${key}`)
-    .then(res => res.json())
-    .then(data => {
-      if(data && typeof data.value === 'number'){
-        counterEl.textContent = data.value.toLocaleString();
-      } else {
-        counterEl.textContent = '···';
-      }
-    })
-    .catch(() => { counterEl.textContent = '···'; });
-})();
+  (function(){
+    const counterEl = document.getElementById('visitorCount');
+    if(!counterEl) return;
+    const namespace = 'kuffo-alsinatakum-github-io';
+    const key = 'site-visits';
+    fetch(`https://countapi.mileshilliard.com/api/v1/hit/${namespace}_${key}`)
+      .then(res => res.json())
+      .then(data => {
+        if(data && typeof data.value === 'number'){
+          counterEl.textContent = data.value.toLocaleString();
+        } else {
+          counterEl.textContent = '···';
+        }
+      })
+      .catch(() => { counterEl.textContent = '···'; });
+  })();
 </script>
 
 </body>

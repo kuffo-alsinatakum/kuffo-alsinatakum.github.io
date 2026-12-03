@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Haccâc b. Yûsuf es-Sekafî (ö. 95 H.): hayatı, başlıca sabit başarıları ve hakkındaki iddiaların sitenin ölçütlerine göre incelenmesi.">
+<meta name="description" content="Haccâc b. Yûsuf es-Sekafî (ö. 95 H.): Irak ve Doğu valisi, Mâverâünnehir ve Sind fetihlerinin yöneticisi; hakkındaki iddiaların sitenin metodolojisine göre incelenmesi.">
 <link rel="canonical" href="https://kuffo-alsinatakum.github.io/tr/figures/al-hajjaj.html">
 <link rel="alternate" hreflang="ar" href="https://kuffo-alsinatakum.github.io/figures/al-hajjaj.html">
 <link rel="alternate" hreflang="en" href="https://kuffo-alsinatakum.github.io/en/figures/al-hajjaj.html">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kuffo Alsinatakum">
 <meta property="og:title" content="Haccâc b. Yûsuf es-Sekafî | Kuffo Alsinatakum">
-<meta property="og:description" content="Haccâc b. Yûsuf es-Sekafî (ö. 95 H.): hayatı, başlıca sabit başarıları ve hakkındaki iddiaların sitenin ölçütlerine göre incelenmesi.">
+<meta property="og:description" content="Haccâc b. Yûsuf es-Sekafî (ö. 95 H.): Irak ve Doğu valisi, Mâverâünnehir ve Sind fetihlerinin yöneticisi; hakkındaki iddiaların sitenin metodolojisine göre incelenmesi.">
 <meta property="og:url" content="https://kuffo-alsinatakum.github.io/tr/figures/al-hajjaj.html">
 <meta property="og:image" content="https://kuffo-alsinatakum.github.io/images/og-tr.jpg">
 <meta property="og:image:width" content="1200">
@@ -72,17 +72,10 @@
     .topbar .brandmark{font-size:1.02rem; order:-1; margin-bottom:6px;}
   }
   .langswitch{display:flex; gap:6px;}
-  .langswitch button, .langswitch a{
-    background:none;
-    border:1px solid rgba(245,239,224,0.3);
-    color:rgba(245,239,224,0.75);
-    font-size:0.78rem;
-    padding:3px 10px;
-    border-radius:14px;
-    cursor:pointer;
-    font-family:inherit;
-    text-decoration:none;
-    display:inline-block;
+  .langswitch button, .langswitch a, .langswitch span{
+    background:none; border:1px solid rgba(245,239,224,0.3); color:rgba(245,239,224,0.75);
+    font-size:0.78rem; padding:3px 10px; border-radius:14px; cursor:pointer; font-family:inherit;
+    text-decoration:none; display:inline-block;
   }
   .langswitch button:disabled{opacity:0.4; cursor:not-allowed;}
   .langswitch .active{background:var(--gold); color:var(--olive-deep); border-color:var(--gold); font-weight:600;}
@@ -159,7 +152,6 @@
   figure.hero-painting.portrait img{ max-width:460px; margin:0 auto; }
   figure.hero-painting figcaption{ margin-top:10px; font-size:0.85rem; color:var(--copper); }
 
-  /* ===== Figure bio card ===== */
   .bio-card{
     background:#fff; border:1px solid var(--line); border-radius:8px;
     padding:28px 30px; box-shadow:0 4px 16px rgba(27,58,47,0.06); margin-bottom:36px;
@@ -173,7 +165,6 @@
     color:var(--copper); padding:3px 10px; border-radius:10px; border:1px dashed var(--copper);
   }
 
-  /* ===== Claims list (LEVEL 2: distinct from figure cards) ===== */
   .section-heading{text-align:center; margin:0 0 26px;}
   .section-heading h2{font-size:1.4rem; color:var(--olive-deep); margin:0 0 8px; font-weight:700;}
   .section-heading p{color:var(--copper); max-width:var(--max-w); margin:0 auto; font-size:0.95rem;}
@@ -197,8 +188,16 @@
   .claim-row .claim-text{flex:1; font-size:1rem; font-weight:600;}
   .claim-row .claim-arrow{flex-shrink:0; color:var(--gold); opacity:0.75;}
   .claim-row .claim-arrow svg{width:18px; height:18px;}
-  .claim-row.soon{opacity:0.55; cursor:default;}
-  .claim-row.soon:hover{background:var(--olive-deep); transform:none; padding-inline-start:22px;}
+
+  footer{background:var(--olive-deep); color:rgba(245,239,224,0.75); padding:36px 24px 24px; margin-top:40px; text-align:center; font-size:0.88rem;}
+  footer .meta{opacity:0.7;}
+
+  @media (max-width:600px){
+    .bio-card{padding:22px 18px;}
+    header.page-hero{padding:20px 18px 16px;}
+    .claim-row{padding:13px 16px; gap:12px;}
+    .claim-row .claim-text{font-size:0.94rem;}
+  }
 
   #lightbox{
     display:none; position:fixed; inset:0; background:rgba(18,40,31,0.92); z-index:200;
@@ -234,15 +233,6 @@
   .bio-card .src{font-size:0.92rem; color:var(--copper);}
   .bio-card .src a{text-decoration:underline;}
 
-  footer{background:var(--olive-deep); color:rgba(245,239,224,0.75); padding:36px 24px 24px; margin-top:40px; text-align:center; font-size:0.88rem;}
-  footer .meta{opacity:0.7;}
-
-  @media (max-width:600px){
-    .bio-card{padding:22px 18px;}
-    header.page-hero{padding:20px 18px 16px;}
-    .claim-row{padding:13px 16px; gap:12px;}
-    .claim-row .claim-text{font-size:0.94rem;}
-  }
 </style>
 </head>
 <body>
@@ -309,53 +299,63 @@
 <main>
 
   <figure class="hero-painting zoomable">
-    <img src="../../images/hajjaj-campaigns-tr.webp" width="1312" height="1199" alt="Haccâc b. Yûsuf: Doğu'da Emevî Genişleme Seferleri başlıklı hayalî harita; Irak, Horasan, Mâverâünnehir, Sicistan, Mekran ve Sind'i ve bir ordunun önünde beyaz atlı bir süvariyi gösteriyor" onclick="openLightbox(this.src, true)" decoding="async">
-    <figcaption>Doğu'daki Emevî genişleme seferlerini gösteren hayalî bir tablo; belgelenmiş bir tarihî tasvir değildir (büyütmek için tıklayın).</figcaption>
+    <img src="../../images/hajjaj-campaigns-tr.webp" width="1312" height="1199" alt="&quot;Haccâc b. Yûsuf: Doğu'da Emevî genişleme seferleri&quot; başlıklı tahayyülî harita; Irak, Horasan, Mâverâünnehir, Sicistan, Mekrân ve Sind'i ve bir ordunun önünde beyaz at üzerindeki bir süvariyi gösteriyor" onclick="openLightbox(this.src, true)" decoding="async">
+    <figcaption>Doğu'daki Emevî genişleme seferlerini gösteren tahayyülî bir tablodur; belgelenmiş tarihî bir resim değildir (büyütmek için tıklayın).</figcaption>
   </figure>
 
   <div class="bio-card">
-    <p>Ebû Muhammed Haccâc b. Yûsuf b. el-Hakem b. Ebû Akîl es-Sekafî'dir; Sakîf kabilesindendir. Abdülmelik b. Mervân adına Hicaz valiliği yaptı; Abdülmelik onu sonra Irak'a atadı, ardından Horasan ve Sicistan'ı da yönetimine kattı. Böylece yaklaşık yirmi yıl bütün Doğu'nun valisi oldu. Velîd b. Abdülmelik de onu ölünceye kadar görevinde bıraktı.</p>
-    <p><b>Başlıca sabit başarıları:</b></p>
+    <p>O, Sakîf kabilesinden Ebû Muhammed Haccâc b. Yûsuf b. el-Hakem b. Ebû Akîl es-Sekafî'dir. Abdülmelik b. Mervân adına Hicaz valiliği yaptı; sonra Abdülmelik onu Irak'a vali tayin etti, ardından Horasan ve Sicistan'ı da onun yönetimine kattı. Böylece yaklaşık yirmi yıl boyunca bütün Doğu'da onun valisi oldu. Velîd b. Abdülmelik de onu ölünceye kadar görevinde bıraktı.</p>
+    <p><b>Sabit olan başlıca başarıları:</b></p>
     <ul>
-      <li>Mus'ab b. ez-Zübeyr'in ölümünden sonra bölünmeyi sona erdiren Abdülmelik b. Mervân ordusuna komuta etti; devlet 73 H. yılında tek halifeye döndü. 72 H. yılında hacca emirlik yaptı. <span class="src">(<a href="https://shamela.ws/book/6615/220" target="_blank" rel="noopener">Halîfe b. Hayyât, et-Târîh s. 268</a>)</span></li>
-      <li>Irak ve Doğu valiliği; Horasan ve Sicistan'ın da buna katılması. <span class="src">(<a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">Halîfe s. 295</a>)</span></li>
-      <li>86 H. yılında Kuteybe b. Müslim el-Bâhilî'yi Horasan'a atadı; bunun sonucunda Mâverâünnehir fetihleri gerçekleşti, sonuncusu 95 H. yılındaki ikinci Şâş seferiydi. <span class="src">(Halîfe s. <a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">295</a>, <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">307</a>)</span></li>
-      <li>Sind'in fethi: Mücâa b. Si'r'i Mekran sınırına atadı, o da Kandâbîl'in bazı bölgelerini fethetti. Ardından Muhammed b. Kâsım es-Sekafî'yi altı bin Şam askeri ve ihtiyaç duyduğu her şeyle donattı, her üç günde bir mektupla takip etti; sonunda Deybül, ardından 95 H. yılında Multan fethedildi. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Belâzürî, Fütûhu&#39;l-Büldân s. 419-423</a>; <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Halîfe s. 307</a>)</span></li>
-      <li>Deybül korsanlarının esir aldığı Müslüman kadınlara yardım etti: içlerinden birinin "Yâ Haccâc!" diye seslendiğini duyunca "Lebbeyk!" dedi, Sind kralından onları istedi, ardından ordular gönderdi. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Fütûhu&#39;l-Büldân s. 419</a>)</span></li>
-      <li>83 veya 84 H. yılında Kûfe, Basra ve Ahvaz'a eşit uzaklıktaki bir yerde Vâsıt şehrini, camisini ve sarayını inşa etti. <span class="src">(<a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">Fütûhu&#39;l-Büldân s. 284</a>)</span></li>
-      <li>Irak'ın haraç divanını kâtibi Sâlih b. Abdurrahman eliyle Farsçadan Arapçaya aktardı. <span class="src">(<a href="https://shamela.ws/book/12221/291" target="_blank" rel="noopener">Fütûhu&#39;l-Büldân s. 294</a>)</span></li>
-      <li>Irak'ta bir darphane kurdu ve üzerinde "Bismillâh", sonra "Allâhu ehad, Allâhu's-samed" yazan dirhemler bastırdı. <span class="src">(<a href="https://shamela.ws/book/12221/447" target="_blank" rel="noopener">Fütûhu&#39;l-Büldân s. 450</a>)</span></li>
-      <li>İmar ve tarıma önem verdi: Sîn kanalını kazdırdı ve araziyi su altında bırakan Batâih yarıklarını kapatmaya çalıştı. <span class="src">(Fütûhu&#39;l-Büldân s. <a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">284</a>, <a href="https://shamela.ws/book/12221/285" target="_blank" rel="noopener">288</a>)</span></li>
+      <li>Mus'ab b. Zübeyr'in öldürülmesinden sonra bölünmeyi sona erdirmede Abdülmelik b. Mervân'ın ordusuna komuta etmesi; böylece devlet 73 H. yılında yeniden tek bir halifenin idaresine döndü. 72 H. yılında da hac emirliği yaptı. <span class="src">(<a href="https://shamela.ws/book/6615/220" target="_blank" rel="noopener">Halîfe b. Hayyât, et-Târîh s. 268</a>)</span></li>
+      <li>Irak ve Doğu valiliği; Horasan ve Sicistan'ın da onun yönetimine katılması. <span class="src">(<a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">Halîfe s. 295</a>)</span></li>
+      <li>86 H. yılında Kuteybe b. Müslim el-Bâhilî'yi Horasan'a vali tayin etmesi; bunun sonucunda Mâverâünnehir fetihleri gerçekleşti. Bunların sonuncusu, 95 H. yılındaki ikinci Şâş seferidir. <span class="src">(Halîfe <a href="https://shamela.ws/book/6615/247" target="_blank" rel="noopener">s. 295</a> ve <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">307</a>)</span></li>
+      <li>Sind'in fethi: Müccâa b. Si'r'i Mekrân sınır bölgesine tayin etmesi ve onun Kandâbîl'in bazı kesimlerini fethetmesi; ardından Muhammed b. Kâsım es-Sekafî'yi Şam ordusundan altı bin askerle ve ihtiyaç duyduğu her şeyle donatması, her üç günde bir mektuplarla onu takip etmesi; nihayet Deybül'ün, ardından 95 H. yılında Mültan'ın fethedilmesi. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Belâzürî, Fütûhu'l-büldân s. 419-423</a> ; <a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Halîfe s. 307</a>)</span></li>
+      <li>Deybül korsanlarının esir aldığı Müslüman kadınlara yardım etmesi: Bunlardan birinin "Yâ Haccâc!" diye seslendiği kendisine ulaşınca "Lebbeyk!" dedi, Sind hükümdarından onları istedi, ardından orduları gönderdi. <span class="src">(<a href="https://shamela.ws/book/12221/416" target="_blank" rel="noopener">Fütûhu'l-büldân s. 419</a>)</span></li>
+      <li>83 veya 84 H. yılında, Kûfe, Basra ve Ahvaz arasında orta bir yerde Vâsıt şehrini, mescidini ve sarayını inşa etmesi. <span class="src">(<a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">Fütûhu'l-büldân s. 284</a>)</span></li>
+      <li>Irak haraç divanını, kâtibi Sâlih b. Abdurrahman eliyle Farsçadan Arapçaya aktarması. <span class="src">(<a href="https://shamela.ws/book/12221/291" target="_blank" rel="noopener">Fütûhu'l-büldân s. 294</a>)</span></li>
+      <li>Irak'ta bir darphane kurması ve üzerine önce "Bismillah", sonra "Allahu ehad, Allahu's-samed" yazılı dirhemler bastırması. <span class="src">(<a href="https://shamela.ws/book/12221/447" target="_blank" rel="noopener">Fütûhu'l-büldân s. 450</a>)</span></li>
+      <li>İmar ve tarıma önem vermesi: Sîn nehrini kazdırması ve araziyi sular altında bırakan Batâih yarıklarını kapatmaya çalışması. <span class="src">(Fütûhu'l-büldân <a href="https://shamela.ws/book/12221/281" target="_blank" rel="noopener">s. 284</a> ve <a href="https://shamela.ws/book/12221/285" target="_blank" rel="noopener">288</a>)</span></li>
     </ul>
-    <p>Ramazan 95 H.'de Vâsıt'ta elli üç yaşında vefat etti. <span class="src">(<a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Halîfe s. 307</a>)</span></p>
+    <p>95 H. yılı Ramazan ayında, elli üç yaşında iken Vâsıt'ta vefat etti. <span class="src">(<a href="https://shamela.ws/book/6615/259" target="_blank" rel="noopener">Halîfe s. 307</a>)</span></p>
   </div>
 
   <div class="section-heading">
     <h2>Bu Şahsiyetle İlgili İddialar</h2>
-    <p>Aşağıdaki her iddia, sitede benimsenen standart ve ölçütlere göre ayrı bir sayfada incelenir.</p>
+    <p>Aşağıdaki her iddia, sitede benimsenen standart ve ölçütlere göre ayrı bir sayfada tahlil edilir.</p>
   </div>
 
   <div class="claims-list">
 
-    <div class="claim-row soon" aria-disabled="true">
+    <a class="claim-row" href="../../figures/al-hajjaj-kaaba.html">
       <span class="claim-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
       </span>
-      <span class="claim-text">Kâbe-i Muazzama'ya Mancınık Atışı İthamı (Türkçe sürümü yakında)</span>
+      <span class="claim-text">Kâbe'ye Mancınıkla Taş Atma İthamı (Arapça)</span>
       <span class="claim-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
-    </div>
+    </a>
 
-    <div class="claim-row soon" aria-disabled="true">
+    <a class="claim-row" href="../../figures/al-hajjaj-iraq-sermon.html">
       <span class="claim-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
       </span>
-      <span class="claim-text">Haccâc'ın Irak Halkına Hutbesi (Türkçe sürümü yakında)</span>
+      <span class="claim-text">Haccâc'ın Irak Halkına Hutbesi (Arapça)</span>
       <span class="claim-arrow">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </span>
-    </div>
+    </a>
+
+    <a class="claim-row" href="al-hajjaj-ibn-al-zubayr.html">
+      <span class="claim-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      </span>
+      <span class="claim-text">İbnü'z-Zübeyr'in Öldürülmesi: Bunu Haccâc mı Emretti? Bu Yüzden Kınandı mı?</span>
+      <span class="claim-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </span>
+    </a>
 
   </div>
 
@@ -376,6 +376,7 @@
     <img id="lightbox-img" src="" alt="">
   </div>
 </div>
+
 
 <script>
   let lbZoom = 1;
