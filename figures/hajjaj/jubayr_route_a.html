@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مشجرة إسناد: طريق واحد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== قالب المشجرة المنفردة (طريق واحد): لا يُعدَّل هذا الجزء أبداً، يُعدَّل كتلة JSON فقط ===== */
+:root{
+  --gold:#c9a84c;
+  --hdr:#1f3864;          /* رأس الأعمدة */
+  --panel:#edf3e7;        /* خلفية اللوحتين */
+  --verdict-bg:#eaf1dd;
+  --verdict-border:#6b9a45;
+  --ink:#1a1a1a;
+  --warn:#c00000;
+  --g-top:#1a5c1a;   --b-top:#c9a84c;
+  --g-sahabi:#1a5c1a;--b-sahabi:#0a3a0a;
+  --g-thiqa:#4a9e4a; --b-thiqa:#2d7d2d;
+  --g-adl:#b8a000;   --b-adl:#8a7800;
+  --g-jarh:#c97020;  --b-jarh:#f0a030;
+  --g-mudallis:#e07a20;--b-mudallis:#b05a10;
+  --g-majruh:#c00000;--b-majruh:#8a0000;
+  --g-majhul:#c00000;--b-majhul:#8a0000;
+  --g-book:#2f5596;  --b-book:#c9a84c;
+  --purple:#6a3aaa;
+  --e-normal:#666; --e-break:#c00000; --e-mud:#1f5fbf; --e-mursal:#e07a20;
+}
+html[data-theme="classic"]{
+  --hdr:#1a2a5e; --panel:#fffdf5; --verdict-bg:#f4f0e2; --verdict-border:#2d7d2d;
+  --g-majruh:#c94040;--b-majruh:#a02020;--g-majhul:#c94040;--b-majhul:#a02020;
+  --g-book:#1a2a5e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:'Amiri','Traditional Arabic',serif;color:var(--ink)}
+.page{width:794px;margin:0 auto;padding:18px 22px 20px}
+.title{font-size:21px;font-weight:700;color:#14233f;line-height:1.5}
+.stage{text-align:center;font-size:16px;font-weight:700;margin:2px 0 8px;color:#14233f}
+.grid{display:grid;grid-template-columns:32% 68%;border:1.5px solid var(--gold)}
+.hdr{background:var(--hdr);color:var(--gold);font-weight:700;font-size:15px;text-align:center;padding:5px 6px;border-bottom:1.5px solid var(--gold)}
+.hdr + .hdr{border-right:1.5px solid var(--gold)}
+.col{background:var(--panel);padding:10px 8px}
+.col.tree{border-left:1.5px solid var(--gold);padding:10px 8px 14px}
+/* العقد */
+.node{width:90%;margin:0 auto;border:2px solid;border-radius:8px;padding:6px 5px 7px;text-align:center;color:#fff}
+.node .nm{font-size:15px;font-weight:700;line-height:1.35}
+.node .gr{font-size:12px;line-height:1.35;opacity:.96}
+.node .badges{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}
+.pill{font-size:11px;line-height:1.35;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.92);color:#222;border:1px solid rgba(0,0,0,.18)}
+.pill.city{background:var(--purple);color:#fff;border-color:#9b59b6}
+.pill.warn{background:#fff1d6;color:#8a4b00;border-color:#e0a030}
+.pill.red{background:#fff;color:#a00000;border-color:#c00000}
+.pill.gold{background:#fff8dd;color:#6b5200;border-color:var(--gold)}
+.pill.name-ok{background:#e2f3df;color:#1d6b1d;border-color:#4a9e4a}
+.pill.name-bad{background:#FDE9D9;color:#a02020;border-color:#C0504D}
+.node.top{background:var(--g-top);border-color:var(--b-top)}
+.node.sahabi{background:var(--g-sahabi);border-color:var(--b-sahabi)}
+.node.thiqa{background:var(--g-thiqa);border-color:var(--b-thiqa)}
+.node.adl{background:var(--g-adl);border-color:var(--b-adl)}
+.node.jarh{background:var(--g-jarh);border-color:var(--b-jarh)}
+.node.mudallis{background:var(--g-mudallis);border-color:var(--b-mudallis)}
+.node.majruh{background:var(--g-majruh);border-color:var(--b-majruh)}
+.node.majhul{background:var(--g-majhul);border-color:var(--b-majhul)}
+.node.book{background:var(--g-book);border-color:var(--b-book)}
+.node.namebad{background:#FDE9D9;border-color:#C0504D;color:#7a1f1f}
+/* الأسهم */
+.edge{text-align:center;color:var(--e-normal);font-size:12px;line-height:1.25;margin:0 auto}
+.edge .ln{width:0;height:9px;border-right:1.5px solid currentColor;margin:0 auto}
+.edge .lb{font-weight:700}
+.edge .lb small{font-weight:400;font-size:11px}
+.edge.break{color:var(--e-break)} .edge.break .ln{border-right-style:dashed}
+.edge.mud{color:var(--e-mud)} .edge.mursal{color:var(--e-mursal)}
+/* البطاقات */
+.card{margin-bottom:9px}
+.ct{font-size:15px;font-weight:700;color:var(--hdr);line-height:1.45}
+.ct::before{content:"■ ";font-size:12px}
+.cl{font-size:13.5px;line-height:1.6;text-align:justify}
+.cl.warn{color:var(--warn)}
+.cl.ok{color:#1d6b1d}
+.cl.later{color:#444}
+/* الأقسام السفلية */
+.sec{margin-top:14px}
+.sec h3{margin:0 0 3px;font-size:17px;color:var(--hdr)}
+.sec ul{margin:0;padding:0 18px 0 0;list-style:none}
+.sec li{font-size:13.5px;line-height:1.6;text-align:justify;position:relative;padding-right:12px}
+.sec li::before{content:"•";position:absolute;right:0}
+.verdict{margin-top:12px;border:2px solid var(--verdict-border);background:var(--verdict-bg);padding:8px 12px 10px;font-size:14px;line-height:1.65}
+.verdict b{color:var(--hdr)}
+.fixed{margin-top:4px;text-align:center;color:var(--warn);font-weight:700;font-style:italic;font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="page" id="page"></div>
+
+<script id="tree-data" type="application/json">
+{
+  "theme": "grade",
+  "title": "الطريق (أ): أحمد بن سليمان عن جرير • مخرجه البخاري • التاريخ الأوسط ١/٢١٠ (٩٩٧)",
+  "stage": "(المرحلة الأولى • طريق واحد)",
+  "top": {
+    "label": "الخبر: مقتل سعيد بن جبير وسنّه",
+    "sub": "٩٤ أو ٩٥هـ (اختلاف في السنة)"
+  },
+  "nodes": [
+    {
+      "name": "عبد الله بن سعيد بن جبير",
+      "grade": "majhul",
+      "gr": "لم أجد فيه جرحًا ولا تعديلًا عند المتقدمين",
+      "badges": [
+        {
+          "t": "ابن المقتول",
+          "k": "gold"
+        },
+        {
+          "t": "قال",
+          "k": "plain"
+        }
+      ]
+    },
+    {
+      "name": "واصل بن سليم",
+      "grade": "majhul",
+      "gr": "ذكره ابن أبي حاتم بلا جرح ولا تعديل",
+      "badges": [
+        {
+          "t": "اختلاف في اسم أبيه",
+          "k": "name-bad"
+        },
+        {
+          "t": "عن",
+          "k": "red"
+        }
+      ]
+    },
+    {
+      "name": "جرير (غير منسوب)",
+      "grade": "majhul",
+      "gr": "لم تتعيّن عينه • وفي التاريخ الكبير «حزم»",
+      "badges": [
+        {
+          "t": "عن",
+          "k": "red"
+        }
+      ]
+    },
+    {
+      "name": "أحمد بن سليمان",
+      "grade": "majhul",
+      "gr": "لم تتعيّن عينه",
+      "badges": [
+        {
+          "t": "حدثنا",
+          "k": "plain"
+        }
+      ]
+    }
+  ],
+  "book": {
+    "name": "البخاري",
+    "gr": "التاريخ الأوسط ١/٢١٠ (٩٩٧)",
+    "badges": [
+      {
+        "t": "حدثني",
+        "k": "plain"
+      }
+    ]
+  },
+  "edges": [
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "قال"
+        }
+      ]
+    },
+    {
+      "kind": "mud",
+      "labels": [
+        {
+          "t": "عن"
+        }
+      ]
+    },
+    {
+      "kind": "mud",
+      "labels": [
+        {
+          "t": "عن"
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "حدثنا"
+        }
+      ]
+    },
+    {
+      "kind": "normal",
+      "labels": [
+        {
+          "t": "حدثني"
+        }
+      ]
+    }
+  ],
+  "matn": "«قتل سعيد وهو ابن سبع وأربعين».",
+  "cards": [
+    {
+      "title": "عبد الله بن سعيد بن جبير • مجهول",
+      "lines": [
+        {
+          "k": "text",
+          "s": "ابن المقتول. ذكره ابن أبي حاتم راويًا عنه في ترجمة واصل بن سليم (الجرح والتعديل ٩/٣٠)."
+        },
+        {
+          "k": "warn",
+          "s": "التنبيه: لم أقف على قول ناقد متقدم فيه جرحًا أو تعديلًا في المصادر المفحوصة."
+        }
+      ]
+    },
+    {
+      "title": "واصل بن سليم • مجهول",
+      "lines": [
+        {
+          "k": "text",
+          "s": "ابن أبي حاتم: «روى عن طاوس وعبد الله بن سعيد بن جبير، روى عنه الثوري وجرير»، ولم يذكر فيه جرحًا ولا تعديلًا (٩/٣٠)."
+        },
+        {
+          "k": "warn",
+          "s": "التنبيه: في طبعة التاريخ الأوسط «واصل بن أبي سليم»، وفي طبعة المعلمي للتاريخ الكبير «واصل بن سليمان». لم أرجّح بالظن، والترجمة التي وقفت عليها هي «واصل بن سليم»."
+        }
+      ]
+    },
+    {
+      "title": "جرير (غير منسوب) • لم تتعيّن عينه",
+      "lines": [
+        {
+          "k": "text",
+          "s": "أورد البخاري الإسناد نفسه في التاريخ الكبير (ترجمة سعيد ٣/٤٦١، طبعة المعلمي) وفيه «عن حزم»، وفي حاشية طبعة الدباسي أن نسخة (ث) فيها «عن جرير». وابن أبي حاتم عدّ جريرًا والثوري في الرواة عن واصل بن سليم (٩/٣٠)."
+        },
+        {
+          "k": "warn",
+          "s": "التنبيه: هذا قرينة لا نص، فلا أجزم أن «جريرًا» هو ابن حازم. ويُلاحظ اختلاف السنّ بين الموضعين: سبع وأربعون في الأوسط، وتسع وأربعون في الكبير."
+        }
+      ]
+    },
+    {
+      "title": "أحمد بن سليمان • لم تتعيّن عينه",
+      "lines": [
+        {
+          "k": "warn",
+          "s": "شيخ البخاري، غير منسوب في الموضع، فلم أعيّنه."
+        }
+      ]
+    },
+    {
+      "title": "البخاري • التاريخ الأوسط ١/٢١٠ (٩٩٧)",
+      "lines": [
+        {
+          "k": "text",
+          "s": "«حدثني أحمد بن سليمان قال حدثنا جرير»، سماع صريح."
+        }
+      ]
+    }
+  ],
+  "connection": [
+    "البخاري ← أحمد بن سليمان: «حدثني»، متصل بصريح السماع.",
+    "أحمد بن سليمان ← جرير: «حدثنا»، والسماع صريح لكن عين الشيخ غير منسوبة.",
+    "جرير ← واصل بن سليم: «عن»، ولم يثبت تصريح بالسماع.",
+    "واصل ← عبد الله بن سعيد: «عن»، ولم يثبت تصريح بالسماع.",
+    "عبد الله بن سعيد ← الخبر: ابن المقتول يخبر بمقتل أبيه وعمره، ولم يذكر حضوره ولا مصدر علمه."
+  ],
+  "verdict": "فيه مجهولان: عبد الله بن سعيد بن جبير وواصل بن سليم، لم أجد فيهما جرحًا ولا تعديلًا عند المتقدمين. وفيه راويان لم تتعيّن عينهما: جرير (وفي التاريخ الكبير «حزم») وأحمد بن سليمان. ولم يتحقق شرط ثبوت السماع في الحلقتين العليين. واختلف لفظ السنّ بين كتابي البخاري (٤٧ و٤٩)."
+}
+</script>
+
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('tree-data').textContent);
+  document.documentElement.setAttribute('data-theme', D.theme || 'grade');
+  var FIXED = '«هذا الحكم بحسب منهجنا على هذا الإسناد وحده، ولا يعني الحكم على المتن، إذ قد يكون للحديث طرق أخرى».';
+  var GRADES = ['top','sahabi','thiqa','adl','jarh','mudallis','majruh','majhul','book'];
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function badges(list){
+    if(!list||!list.length) return null;
+    var w=el('div','badges');
+    list.forEach(function(b){ w.appendChild(el('span','pill '+(b.k&&b.k!=='plain'?b.k:''), b.t)); });
+    return w;
+  }
+  function node(cls, name, gr, bl){
+    if(GRADES.indexOf(cls.split(' ')[0])<0) console.error('grade غير معروف: '+cls);
+    var n=el('div','node '+cls);
+    n.appendChild(el('div','nm',name));
+    if(gr) n.appendChild(el('div','gr',gr));
+    var b=badges(bl); if(b) n.appendChild(b);
+    return n;
+  }
+  function edge(e){
+    var d=el('div','edge '+(e.kind==='break'?'break':e.kind==='mud'?'mud':e.kind==='mursal'?'mursal':''));
+    d.appendChild(el('div','ln'));
+    e.labels.forEach(function(l){
+      var lb=el('div','lb','▼ '+l.t+' ▼');
+      if(l.ref){ var s=el('small',null,' '+l.ref); lb.appendChild(s); }
+      d.appendChild(lb);
+    });
+    d.appendChild(el('div','ln'));
+    return d;
+  }
+  var page=document.getElementById('page');
+  page.appendChild(el('div','title',D.title));
+  page.appendChild(el('div','stage',D.stage));
+  var grid=el('div','grid'); page.appendChild(grid);
+  grid.appendChild(el('div','hdr','مشجرة الإسناد'));
+  grid.appendChild(el('div','hdr','تحليل الرواة • أقوال المتقدمين ثم المتأخرين • التنبيهات'));
+  // عمود المشجرة
+  var tree=el('div','col tree'); grid.appendChild(tree);
+  var chain=[ {cls:'top', name:D.top.label, gr:D.top.sub, b:D.top.badges} ];
+  D.nodes.forEach(function(n){ chain.push({cls:n.grade+(n.nameBad?' namebad':''), name:n.name, gr:n.gr, b:n.badges}); });
+  chain.push({cls:'book', name:D.book.name, gr:D.book.gr, b:D.book.badges});
+  if(D.edges.length!==chain.length-1) console.error('عدد الأسهم يجب أن يساوي عدد العقد ناقص واحد: '+D.edges.length+' مقابل '+(chain.length-1));
+  chain.forEach(function(c,i){
+    tree.appendChild(node(c.cls,c.name,c.gr,c.b));
+    if(i<D.edges.length) tree.appendChild(edge(D.edges[i]));
+  });
+  // عمود التحليل
+  var an=el('div','col'); grid.appendChild(an);
+  if(D.matn){ var m=el('div','card'); m.appendChild(el('div','ct','المتن')); m.appendChild(el('div','cl',D.matn)); an.appendChild(m); }
+  D.cards.forEach(function(c){
+    var k=el('div','card'); k.appendChild(el('div','ct',c.title));
+    c.lines.forEach(function(l){ k.appendChild(el('div','cl '+(l.k&&l.k!=='text'?l.k:''), l.s)); });
+    an.appendChild(k);
+  });
+  // الاتصال والسماع
+  var s1=el('div','sec'); s1.appendChild(el('h3',null,'دراسة الاتصال والسماع:'));
+  var ul=el('ul'); D.connection.forEach(function(t){ ul.appendChild(el('li',null,t)); }); s1.appendChild(ul); page.appendChild(s1);
+  // الحكم
+  var v=el('div','verdict'); var b=el('b',null,'الحكم على الطريق: '); v.appendChild(b); v.appendChild(document.createTextNode(D.verdict));
+  v.appendChild(el('div','fixed',FIXED)); page.appendChild(v);
+})();
+</script>
+</body>
+</html>
