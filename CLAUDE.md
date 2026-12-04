@@ -64,7 +64,9 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 - **Attribution of a book to its author (Med, 4 Dec 2026), a site-wide rule for every research page:** before a page quotes a book as evidence (a chronicle, a history, a law code, a manuscript), check whether the book is established as the work of the author it is attributed to. The verdict depends on this as much as on the isnad.
   - Basis (Ibn al-Salah, Muqaddima, ed. 'Itr, p. 179): «وإذا أراد أن ينقل من كتاب منسوب إلى مصنف فلا يقل: (قال فلان كذا وكذا) إلا إذا وثق بصحة النسخة، بأن قابلها هو أو ثقة غيره بأصول متعددة».
   - Check and state on the page: is there an autograph, or a copy collated against several originals by a trustworthy person; how old the oldest manuscript is and how far it is from the author; how many manuscripts survive; whether the author names himself or the name is inferred; gaps, broken endings and passages added by others; and whether the author's uprightness ('adala) is known from the critics.
+  - Every time a page names such a book, say explicitly that its attribution to the author is not established under our methodology. Write «مختلف فيها» only when a real scholarly dispute exists, and name who disputes it.
   - If the attribution is not established, give this as a reason in the verdict, and refer to the text as «في نسخة من الكتاب المنسوب إلى فلان», not as «قال فلان».
+  - Before quoting a book, review the open sources and studies available online (archive.org, academic articles, critical editions). Compare the quoted text with the critical edition in its original language, not with one translation only, and cite the edition and page. A translation into Arabic is made from the original-language text and marked as a draft for Med.
   - Sahih al-Bukhari in the Abu Dharr al-Harawi recension stays under its own rule above.
 
 ## Workflow for every research topic (Med, 3 Dec 2026)
