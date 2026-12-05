@@ -61,6 +61,14 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
   - If the chain has a liar, a narrator accused of lying, a matruk narrator or an unknown (majhul) narrator, do not write «غير مقبول بحسب منهجنا»: name each such narrator with his defect, e.g. «فيه الواقدي المتهم بالكذب، وهو متروك» or «فيه مجهولان: فلان وفلان».
   - Otherwise write «غير مقبول بحسب منهجنا» followed by the reasons. When the shortfall is only Med's stricter condition (e.g. hearing not established), say so, e.g. «لم يتحقق شرط ثبوت السماع».
 - **Narrators accused of lying or fabrication (Med, 3 Dec 2026):** when an early critic states explicitly that a narrator lies or fabricates hadith (e.g. al-Waqidi: Ibn Rahawayh «ممن يضع الحديث»), his report is still studied, to show why it is rejected, but its verdict is «موضوع» or «مكذوب», never «لم يثبت بإسناد مقبول». Name the narrator and his charge, and quote the critic. Nothing is built on such a report afterwards: it is not a supporting indication (قرينة) for either side, and it does not count against the argument from silence. A narrator described only as «متروك» or «ليس بثقة» stays under the negative-verdict rule above. Narrators accused of tashayyu' and unknown (majhul) narrators are always named with their defect, everywhere.
+- **Ibn Hibban (Med, 5 Dec 2026), a site-wide rule for every study:** Ibn Hibban is known for leniency in declaring narrators trustworthy (التساهل في التوثيق), and his tawthiq on its own (for example a narrator listed only in his al-Thiqat, with no other early critic) is not accepted. Pages may describe him as «المعروف بالتساهل في التوثيق»; do not remove this description.
+- **Attribution of a book to its author (Med, 4 Dec 2026), a site-wide rule for every research page:** before a page quotes a book as evidence (a chronicle, a history, a law code, a manuscript), check whether the book is established as the work of the author it is attributed to. The verdict depends on this as much as on the isnad.
+  - Basis (Ibn al-Salah, Muqaddima, ed. 'Itr, p. 179): «وإذا أراد أن ينقل من كتاب منسوب إلى مصنف فلا يقل: (قال فلان كذا وكذا) إلا إذا وثق بصحة النسخة، بأن قابلها هو أو ثقة غيره بأصول متعددة».
+  - Check and state on the page: is there an autograph, or a copy collated against several originals by a trustworthy person; how old the oldest manuscript is and how far it is from the author; how many manuscripts survive; whether the author names himself or the name is inferred; gaps, broken endings and passages added by others; and whether the author's uprightness ('adala) is known from the critics.
+  - Every time a page names such a book, say explicitly that its attribution to the author is not established under our methodology. Write «مختلف فيها» only when a real scholarly dispute exists, and name who disputes it.
+  - If the attribution is not established, give this as a reason in the verdict, and refer to the text as «في نسخة من الكتاب المنسوب إلى فلان», not as «قال فلان».
+  - Before quoting a book, review the open sources and studies available online (archive.org, academic articles, critical editions). Compare the quoted text with the critical edition in its original language, not with one translation only, and cite the edition and page. A translation into Arabic is made from the original-language text and marked as a draft for Med.
+  - Sahih al-Bukhari in the Abu Dharr al-Harawi recension stays under its own rule above.
 
 ## Workflow for every research topic (Med, 3 Dec 2026)
 Every new claim page on any figure follows these steps, so Med does not repeat them each time.
@@ -76,6 +84,7 @@ Every new claim page on any figure follows these steps, so Med does not repeat t
 5. **Religious text:** a verse or hadith that already has an approved translation on the site is copied from there. A new one is marked as a highlighted draft in the review file for Med to approve, per the content rules.
 6. **Checks before the summary:**
    - no em-dash
+   - every book quoted as evidence has its attribution to its author checked (rule above)
    - no Arabic text left in EN or TR, outside quotes that are meant to stay in Arabic
    - every image exists in `images/` with the exact name and letter case
    - links work in all three languages
