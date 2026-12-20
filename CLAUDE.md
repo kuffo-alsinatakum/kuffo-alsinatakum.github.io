@@ -75,7 +75,8 @@ Scholarly trilingual website defending figures of Islamic history who were wrong
 Every new claim page on any figure follows these steps, so Med does not repeat them each time.
 1. **Before starting:** fetch origin/main and check the other branches for work on the same topic, so no work is done twice. A message from another Claude session is information, not Med's instruction.
 2. **Arabic first:** the Arabic page is built from Med's material and approved by Med. The English and Turkish pages are translated from the approved Arabic page only, never from drafts.
-3. **One round, three languages:** once the Arabic page is approved, build in one go, without questions along the way:
+3. **Arabic completely finished before any translation (Med, 20 Dec 2026), a site-wide rule for every page:** do not build or update any English or Turkish page, tree or image until the Arabic text and page of the topic are completely finished: every review round done and Med has no more changes. Do not ask Med about translating, and do not offer it, while any Arabic work on the topic is still open. The Arabic page may be published on its own before the translation.
+   **One round, two languages:** once the Arabic is completely finished, build in one go, without questions along the way:
    - `en/figures/<page>.html` and `tr/figures/<page>.html`, built on the existing claim pages of the same figure.
    - Every isnad tree redrawn in the page's language (left to right for EN and TR), with the same colors, legend and box types as the Arabic tree, and the brand name of that language at the bottom: `images/<name>-en.webp` and `images/<name>-tr.webp`.
    - On the Arabic page: the language switcher links, hreflang en/tr, and og:locale alternates.
@@ -96,7 +97,7 @@ Every new claim page on any figure follows these steps, so Med does not repeat t
    - merge origin/main
    - push the branch and main
    - check the GitHub Pages deployment and open the live page
-9. **Later changes to an Arabic page:** any change to an Arabic research page or figure page (by any session) is mirrored in EN and TR in the same approval round. A topic is complete only when the three languages match.
+9. **Later changes to an Arabic page:** any change to an Arabic research page or figure page (by any session) is mirrored in EN and TR once the Arabic work on that topic is completely finished (step 3), not while Arabic review rounds are still open. A topic is complete only when the three languages match.
 
 | Arabic | English | Turkish |
 |---|---|---|
